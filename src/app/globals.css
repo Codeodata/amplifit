@@ -1,0 +1,326 @@
+@import "tailwindcss";
+
+/* ─── Tipografía: familias y escala por rol ──────────────────────────────── */
+@theme {
+  --font-sans: var(--font-barlow), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-signature: var(--font-great-vibes), "Brush Script MT", cursive;
+  /* Piso legible para metadatos/etiquetas: 11px (antes había 8–10px). */
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1.35;
+}
+
+:root {
+  /* ── Categorical / semantic colors (dark mode defaults) ── */
+  --c-lime:      #c4f135;
+  --c-lime-bg:   rgba(196,241,53,0.10);
+  --c-blue:      #60a5fa;
+  --c-blue-bg:   rgba(96,165,250,0.10);
+  --c-orange:    #fb923c;
+  --c-orange-bg: rgba(251,146,60,0.10);
+  --c-purple:    #c084fc;
+  --c-purple-bg: rgba(192,132,252,0.10);
+  --c-pink:      #f472b6;
+  --c-pink-bg:   rgba(244,114,182,0.10);
+  --c-yellow:    #facc15;
+  --c-yellow-bg: rgba(250,204,21,0.13);
+  --c-red:       #f87171;
+  --c-red-bg:    rgba(248,113,113,0.10);
+  --c-green:     #34d399;
+  --c-green-bg:  rgba(52,211,153,0.10);
+
+  /* Surfaces */
+  --bg: #080808;
+  --bg-subtle: #0d0d0d;
+  --bg-panel: #121212;
+  --bg-hover: #1a1a1a;
+  --bg-raised: #161616;
+
+  /* Text */
+  --text: #f5f5f5;
+  --text-2: #999999;
+  --text-3: #7d7d7d;
+
+  /* Borders */
+  --border: #1e1e1e;
+  --border-strong: #2a2a2a;
+
+  /* Accent — rosa */
+  --accent: #f472b6;
+  --accent-hover: #f9a8d4;
+  --accent-soft: #3a0f28;
+  --accent-fg: #0a0a0a;
+
+  /* States */
+  --destructive: #ef4444;
+  --warning: #f59e0b;
+  --success: #22c55e;
+}
+
+/* ─── Light theme ─────────────────────────────────────────────────────────── */
+[data-theme="light"] {
+  --bg: #f5f5f5;
+  --bg-subtle: #efefef;
+  --bg-panel: #ffffff;
+  --bg-hover: #e8e8e8;
+  --bg-raised: #f9f9f9;
+  --text: #0a0a0a;
+  --text-2: #444444;
+  --text-3: #666666;      /* was #aaaaaa (2.3:1) — now 5.3:1 ✓ */
+  --border: #e0e0e0;
+  --border-strong: #cccccc;
+  --accent: #be185d;      /* rosa oscuro para 5.8:1 de contraste sobre #f5f5f5 */
+  --accent-hover: #9d174d;
+  --accent-soft: #fce7f3;
+  --accent-fg: #ffffff;
+  --destructive: #b91c1c;
+  --warning: #b45309;
+  --success: #15803d;
+
+  /* Categorical colors — dark enough for 4.5:1 on #f5f5f5 */
+  --c-lime:      #3d6b00;
+  --c-lime-bg:   #e9f7bb;
+  --c-blue:      #1e5fa4;
+  --c-blue-bg:   #dbeafe;
+  --c-orange:    #9a3412;
+  --c-orange-bg: #fed7aa;
+  --c-purple:    #6b21a8;
+  --c-purple-bg: #f3e8ff;
+  --c-pink:      #9d174d;
+  --c-pink-bg:   #fce7f3;
+  --c-yellow:    #854d0e;
+  --c-yellow-bg: #fef3c7;
+  --c-red:       #9f1239;
+  --c-red-bg:    #fee2e2;
+  --c-green:     #14532d;
+  --c-green-bg:  #dcfce7;
+}
+
+[data-theme="light"] .badge-beginner { background: #dcfce7; color: #16a34a; }
+[data-theme="light"] .badge-intermediate { background: #e8f9c0; color: #5c9a00; }
+[data-theme="light"] .badge-advanced { background: #fee2e2; color: #dc2626; }
+
+/* ─── Sidebar: adapts to page theme ───────────────────────────────────────── */
+[data-sidebar] {
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border);
+}
+
+/* ─── Client theme dark bg (ligeramente distinto del trainer) ──────────────── */
+[data-client-theme] {
+  --bg: #0d0e10;
+  --bg-subtle: #111214;
+  --bg-panel: rgba(18, 20, 22, 0.82);
+  --bg-hover: rgba(28, 31, 35, 0.88);
+  --bg-raised: rgba(20, 22, 25, 0.85);
+  --border: rgba(40, 44, 54, 0.9);
+  --border-strong: rgba(52, 57, 70, 0.9);
+  --text: #f0f0f0;
+  --text-2: #8a8e99;
+  --text-3: #83868f;
+}
+
+/* ─── Client light mode ────────────────────────────────────────────────────── */
+[data-theme="light"] [data-client-theme] {
+  --bg: #f5f5f5;
+  --bg-subtle: #efefef;
+  --bg-panel: #ffffff;
+  --bg-hover: #e8e8e8;
+  --bg-raised: #f9f9f9;
+  --text: #0a0a0a;
+  --text-2: #444444;
+  --text-3: #666666;
+  --border: #e0e0e0;
+  --border-strong: #cccccc;
+  --success: #15803d;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  font-family: var(--font-sans);
+  font-feature-settings: "kern";
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Evita que iOS infle automáticamente el tamaño del texto (difería de Android) */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body { min-height: 100svh; overflow-x: hidden; }
+
+/* ─── iOS Safari: evitar el auto-zoom al enfocar inputs ─────────────────────── */
+/* iOS hace zoom (y NO vuelve) cuando un campo tiene font-size < 16px. Android no.
+   Era la causa de que la app se "rompiera" visualmente en iPhone al tocar un campo.
+   Se fuerza 16px solo en iOS (scope con -webkit-touch-callout) sin afectar el
+   diseño en desktop/Android. !important para ganarle a los font-size inline. */
+@supports (-webkit-touch-callout: none) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* ─── Táctil (sin hover): revelar controles que solo aparecían con hover ────── */
+/* En desktop varios botones de editar/eliminar/mover usan opacity-0 +
+   group-hover:opacity-100, así que en iPhone/Android quedaban invisibles
+   ("faltaban" botones). Sin hover disponible, se muestran siempre. */
+@media (hover: none) {
+  .group-hover\:opacity-100 { opacity: 1 !important; }
+  .group-hover\:opacity-70  { opacity: 0.7 !important; }
+}
+
+/* En @layer base para que las clases (font-extrabold, text-*) puedan ajustarlos:
+   antes, al estar fuera de capa, pisaban a Tailwind y todo título quedaba en 700. */
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  /* Título de página: un solo tamaño en toda la app. */
+  h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.015em;
+  }
+  p { text-wrap: pretty; }
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-panel); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Browser surfaces inherit the palette, not the UA defaults */
+::selection { background: var(--accent); color: var(--accent-fg); }
+html { caret-color: var(--accent); }
+
+/* Plan cards hover effect */
+.plan-card { transition: border-color 150ms; }
+.plan-card:hover { border-color: var(--accent) !important; }
+
+/* Exercise card hover */
+.exercise-card { transition: border-color 150ms, background 150ms; }
+.exercise-card:hover { border-color: var(--accent) !important; background: var(--bg-hover) !important; }
+
+/* Difficulty badges */
+.badge-beginner { background: #0f2a1a; color: #22c55e; }
+.badge-intermediate { background: #1a2800; color: #c4f135; }
+.badge-advanced { background: #2a0a0a; color: #ef4444; }
+
+/* ─── Nav animations ──────────────────────────────────────────────────────── */
+@keyframes neon-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 6px #f472b6, 0 0 18px rgba(244,114,182,0.45), 0 0 40px rgba(244,114,182,0.2); }
+  50%       { opacity: 0.6; box-shadow: 0 0 3px #f472b6, 0 0 8px rgba(244,114,182,0.2); }
+}
+
+@keyframes indicator-pop {
+  0%   { transform: scale(0.4); opacity: 0; }
+  70%  { transform: scale(1.1); }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
+@keyframes login-fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes nav-item-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.nav-item-enter {
+  opacity: 0;
+  animation: nav-item-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes nav-glow {
+  0%, 100% { box-shadow: 0 0 18px rgba(244,114,182,0.45), 0 0 4px rgba(244,114,182,0.85); }
+  50%      { box-shadow: 0 0 30px rgba(244,114,182,0.7), 0 0 7px rgba(244,114,182,0.95); }
+}
+
+.nav-active-glow {
+  animation:
+    indicator-pop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+    nav-glow 2.8s ease-in-out 0.28s infinite;
+}
+
+.nav-neon-line {
+  animation: neon-pulse 3s ease-in-out infinite;
+}
+
+.nav-indicator {
+  animation: indicator-pop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Glow rosado en botones de acento */
+.btn-accent {
+  background: var(--accent);
+  color: var(--accent-fg);
+  box-shadow: 0 0 20px rgba(244,114,182,0.2);
+  transition: box-shadow 150ms, background 150ms;
+}
+.btn-accent:hover { background: var(--accent-hover); box-shadow: 0 0 28px rgba(244,114,182,0.35); }
+
+/* Stat cards */
+.stat-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  transition: border-color 150ms;
+}
+.stat-card:hover { border-color: var(--accent); }
+
+/* ─── State & reveal motion (Operate: conveys state, 150–250ms) ────────────── */
+@keyframes reveal-down {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes soft-fade {
+  from { opacity: 0; transform: translateY(3px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes count-pop {
+  0%   { transform: scale(0.5); opacity: 0; }
+  70%  { transform: scale(1.12); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes toast-up {
+  from { opacity: 0; transform: translate(-50%, 18px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.reveal-down { animation: reveal-down 0.22s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.soft-fade   { animation: soft-fade 0.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.count-pop   { animation: count-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.toast-in    { animation: toast-up 0.34s cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* Section header icon chip — shared color-coded zone marker */
+.zone-chip {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
