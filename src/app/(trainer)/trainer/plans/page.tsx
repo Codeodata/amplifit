@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Plus, ClipboardList } from "lucide-react";
 import { count, eq } from "drizzle-orm";
 import { PlansGrid } from "@/components/trainer/plans-grid";
+import { GenerateRoutineAI } from "@/components/trainer/generate-routine-ai";
 
 export default async function PlansPage() {
   await connection();
@@ -55,14 +56,17 @@ export default async function PlansPage() {
             Armá tus plantillas (chicas/chicos × 2, 3 días o pase libre) y copialas a cada alumno
           </p>
         </div>
-        <Link
-          href="/trainer/plans/new"
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold shrink-0"
-          style={{ background: "var(--accent)", color: "var(--accent-fg)" }}
-        >
-          <Plus className="h-4 w-4" />
-          Nueva plantilla
-        </Link>
+        <div className="flex items-center gap-3 shrink-0">
+          <GenerateRoutineAI />
+          <Link
+            href="/trainer/plans/new"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold shrink-0"
+            style={{ background: "var(--accent)", color: "var(--accent-fg)" }}
+          >
+            <Plus className="h-4 w-4" />
+            Nueva plantilla
+          </Link>
+        </div>
       </div>
 
       {plans.length === 0 ? (

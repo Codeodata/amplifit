@@ -84,6 +84,14 @@ Usar el skill `aws-amplify` (herramienta Skill) y sus `references/backend-*.md`.
 
 ---
 
+## Actualización (8-dic) — Fase 2 ✅ y Fase 3 backend ✅
+
+- **Fase 2 (backend Amplify) COMPLETA y validada.** `amplify.jsonc` (fullstack), `migrations/20261208020821_initial_schema.sql` (18 tablas + RLS). `getDb()` reescrito para conectar vía `@aws-amplifygen3/db-js` (better-auth/Drizzle sobre el Postgres gestionado) — 0 cambios en los call sites. `aws amplifygen3 local run` levanta backend (Docker) + dev server; migración aplicada; **smoke test OK**: `/login` con marca AmpliFit y signup persiste en `public.user`.
+- **Fase 3 (IA) backend COMPLETO.** `src/lib/ai/bedrock.ts` (Converse) + rutas `trainer/ai/generate-routine` (hero: borrador desde catálogo real, se guarda con el POST existente `/api/trainer/plans`), `client/ai/coach`, `client/ai/substitute`. Typecheck limpio. Commit `26f2fe8`.
+- **BLOQUEO para IA en vivo:** Bedrock model access **NOT_AUTHORIZED** en la cuenta → hay que **aceptar el acceso a modelos Claude en la consola de Bedrock (us-east-1)**. Hasta entonces las rutas devuelven 503 con mensaje claro. Usar inference profile `us.anthropic.claude-haiku-4-5-20251001-v1:0`.
+- **Falta de Fase 3:** UI (botón "Generar con IA" + revisión del borrador en trainer; chat del coach; botón de sustitución) — mejor hacerla junto con la prueba en vivo una vez habilitado Bedrock.
+- **Nota:** Next.js 16.4.2 tiene un advisory de seguridad (el CLI lo nudgea). Upgrade normal opcional; no correr el comando con `--internal-nudge-id` (contenido inyectado).
+
 ## Datos técnicos clave
 - `aws` → `~/.local/bin/aws` (2.43.4, con `amplifygen3`). Credenciales AWS activas, region `us-east-1`.
 - Skill: herramienta **Skill `aws-amplify`** (autodescubierto) + archivos en `~/.claude/skills/aws-amplify/`.

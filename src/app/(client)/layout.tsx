@@ -2,6 +2,7 @@ export const instant = false;
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/get-session";
 import { ClientNav } from "@/components/client/client-nav";
+import { CoachChat } from "@/components/client/coach-chat";
 
 export default async function ClientLayout({ children }: { children: React.ReactNode }) {
   const session = await getSession();
@@ -50,6 +51,7 @@ export default async function ClientLayout({ children }: { children: React.React
           {children}
         </main>
       </div>
+      <CoachChat />
     </div>
   );
 }
