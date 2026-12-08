@@ -93,6 +93,17 @@ Usar el skill `aws-amplify` (herramienta Skill) y sus `references/backend-*.md`.
 - **Next.js 16.4.2 → 16.5.1 ✅** (advisory de seguridad resuelto; typecheck limpio; `local run` sirve `/login` 200). No se corrió el comando con `--internal-nudge-id` (contenido inyectado).
 - **Para probar la IA en vivo:** habilitar Bedrock model access → luego, logueado como profe, "Generar con IA" en Plantillas; como alumno, el botón flotante del coach.
 
+## Actualización (8-dic, tarde) — Fase 4 ✅ (go-live)
+
+- **Repo pusheado** al día: `github.com/Codeodata/amplifit` (hasta `1d36cb1`, fix de empaquetado del middleware).
+- **Preview** desplegado y verificado: `https://preview-4ejd--amplifit.amplify.app/login` → 200.
+- **PRODUCCIÓN LIVE** ✅: `aws amplifygen3 deploy --env production` → `https://amplifit.amplify.app` (DeploymentID `bl7oi9w5hc`, 1m07s). Backend READY, migración `20261208020821_initial_schema` aplicada, `/health` 200, `/login` 200. URL anotada en README (requisito #3). Free tier (0 BCU-hours).
+- **Pendiente menor:** `aws amplifygen3 db lint --env production` no corrió (falta imagen psql local verificada) → correr para chequear RLS cuando se pueda.
+- **SIGUE BLOQUEADO (acción del usuario):** Bedrock model access **NOT_AUTHORIZED** para `claude-haiku-4-5` en us-east-1 → habilitar acceso a modelos Claude en la consola de Bedrock. Hasta entonces las rutas de IA dan 503 en vivo.
+
+### Fase 5 — Entregables (borradores en `submission/`)
+- `ARTICLE.md` (500+), `DEMO-SCRIPT.md` (<3 min), `SKILL-PROOF.md` ya redactados (commit `3524cf1`). Falta: meter la URL de producción en el artículo/video y subir a Builder Center con tag `#workplace-efficiency`.
+
 ## Datos técnicos clave
 - `aws` → `~/.local/bin/aws` (2.43.4, con `amplifygen3`). Credenciales AWS activas, region `us-east-1`.
 - Skill: herramienta **Skill `aws-amplify`** (autodescubierto) + archivos en `~/.claude/skills/aws-amplify/`.

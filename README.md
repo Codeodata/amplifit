@@ -14,7 +14,7 @@ Bedrock**, and scaffolded with the **Amplify skill in the Agent Toolkit for AWS*
 
 ## Live demo
 
-- App: _added after first production deploy_ (`https://<app>.amplify.app`)
+- App: **https://amplifit.amplify.app**
 - Trainer and client demo logins are listed in the demo notes.
 
 ## What it does
