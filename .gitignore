@@ -59,3 +59,5 @@ src/imagenes/
 
 # Guías y material (solo local, no subir PDFs a GitHub)
 /docs/
+
+/amplify.local.json
